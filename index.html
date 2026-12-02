@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AP3 · 光照与纹理场景</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="app">
+  <header>
+    <div>
+      <div class="eyebrow">INTERACTIVE COMPUTER GRAPHICS · AP3</div>
+      <h1>光照与纹理场景</h1>
+      <p>Phong 光照 · 纹理映射 · 环境贴图 · 阴影贴图 · 拾取调参</p>
+    </div>
+    <div class="status"><span class="dot"></span><span id="statusText">运行中</span></div>
+  </header>
+
+  <main>
+    <section class="viewport">
+      <canvas id="scene"></canvas>
+      <div id="divider" class="divider hidden"></div>
+      <div class="view-label" id="viewLabel">Phong · 3D VIEW</div>
+      <div class="hint">左键拖动旋转 · 右键拖动平移 · 滚轮缩放 · 点击物体拾取 · 1/2/3 切换着色模型 · C 分屏对比 · N 法线贴图 · P 截图</div>
+      <div class="legend">
+        <span><i class="sw s1"></i>方向光（太阳）</span>
+        <span><i class="sw s2"></i>点光源</span>
+        <span><i class="sw s3"></i>选中高亮</span>
+      </div>
+    </section>
+
+    <aside class="panel">
+      <div class="panel-heading">
+        <div><span class="eyebrow">CONTROL CENTER</span><h2>控制面板</h2></div>
+        <button id="screenshotBtn" class="subtle">截图</button>
+      </div>
+
+      <div class="control-group">
+        <div class="group-title"><span class="number">01</span>光照分量</div>
+        <label class="switch-row">环境光 Ambient<input id="ambientOn" type="checkbox" checked><span class="switch"></span></label>
+        <label class="switch-row">漫反射 Diffuse<input id="diffuseOn" type="checkbox" checked><span class="switch"></span></label>
+        <label class="switch-row">镜面反射 Specular<input id="specularOn" type="checkbox" checked><span class="switch"></span></label>
+        <label>着色模型
+          <select id="shadingModel">
+            <option value="0">Phong</option>
+            <option value="1">Blinn-Phong</option>
+            <option value="2">Toon（卡通）</option>
+          </select>
+        </label>
+        <label class="switch-row">分屏对比（左 Phong / 右变体）<input id="splitCompare" type="checkbox"><span class="switch"></span></label>
+        <label id="compareRow">对比右侧
+          <select id="compareVariant">
+            <option value="1">Blinn-Phong</option>
+            <option value="2">Toon</option>
+          </select>
+        </label>
+      </div>
+
+      <div class="control-group">
+        <div class="group-title"><span class="number">02</span>选中物体材质</div>
+        <div class="selected-name" id="selectedName">木箱</div>
+        <div id="materialPanel"></div>
+      </div>
+
+      <div class="control-group">
+        <div class="group-title"><span class="number">03</span>光源</div>
+        <label>方向光强度 <output id="dirIntOut">1.0</output><input id="dirInt" type="range" min="0" max="2" step="0.05" value="1"></label>
+        <label>点光源强度 <output id="ptIntOut">2.2</output><input id="ptInt" type="range" min="0" max="6" step="0.1" value="2.2"></label>
+        <label>点光源高度 <output id="ptHOut">2.6</output><input id="ptH" type="range" min="0.5" max="6" step="0.1" value="2.6"></label>
+      </div>
+
+      <div class="control-group">
+        <div class="group-title"><span class="number">04</span>阴影贴图</div>
+        <label class="switch-row">启用阴影<input id="shadowsOn" type="checkbox" checked><span class="switch"></span></label>
+        <label>阴影范围 <output id="shadowRangeOut">20</output><input id="shadowRange" type="range" min="5" max="30" step="1" value="20"></label>
+        <label>阴影精度 <output id="shadowSizeOut">2048</output>
+          <select id="shadowSize">
+            <option value="512">512</option>
+            <option value="1024">1024</option>
+            <option value="2048" selected>2048</option>
+            <option value="4096">4096</option>
+          </select>
+        </label>
+      </div>
+
+      <div class="control-group">
+        <div class="group-title"><span class="number">05</span>显示与扩展</div>
+        <label class="switch-row">纹理贴图<input id="texturesOn" type="checkbox" checked><span class="switch"></span></label>
+        <label class="switch-row">法线贴图（E1 对比）<input id="normalMapOn" type="checkbox" checked><span class="switch"></span></label>
+        <label class="switch-row">环境反射（金属球）<input id="envMapOn" type="checkbox" checked><span class="switch"></span></label>
+        <label class="switch-row">相机自动旋转<input id="autoRotate" type="checkbox"><span class="switch"></span></label>
+      </div>
+
+      <footer>AP3 · Lighting &amp; Texture Scene · WebGL2</footer>
+    </aside>
+  </main>
+</div>
+
+<script src="Common/MV.js"></script>
+<script src="Common/initShaders.js"></script>
+<script src="Common/webgl-utils.js"></script>
+<script src="js/geometry.js"></script>
+<script src="js/textures.js"></script>
+<script src="js/shaders.js"></script>
+<script src="js/scene.js"></script>
+<script src="js/camera.js"></script>
+<script src="js/shadow.js"></script>
+<script src="js/picking.js"></script>
+<script src="js/ui.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>
