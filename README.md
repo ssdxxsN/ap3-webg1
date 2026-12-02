@@ -27,18 +27,19 @@ npx serve .
 
 ### 1.2 公网运行
 
-- 公网地址：<https://37n27r4yuuium1pv420.traesite.cn>
-- 若该地址显示的是旧场景（棋盘格地面），说明公网版本尚未同步最新代码，请以上面的本地运行方式为准。
+- **公网地址（GitHub Pages）**：<https://ssdxxsn.github.io/ap3-webg1/>
+- 源码仓库：<https://github.com/ssdxxsn/ap3-webg1>
 
 ---
 
 ## 2. 目录结构
 
 ```
-张馨悦ap3/
+ap3-webg1/
 ├── index.html            页面骨架 + 控制面板 DOM + 脚本加载顺序
 ├── style.css             深色主题样式
 ├── README.md             本文档
+├── .nojekyll             绕过 GitHub Pages 的 Jekyll 处理
 ├── Common/               教材配套库（见第 7 节出处）
 │   ├── MV.js             向量 / 矩阵工具（mat4、lookAt、perspective、normalMatrix…）
 │   ├── initShaders.js    着色器编译链接工具
@@ -196,11 +197,11 @@ lit = 1.0 - shadow / 9.0;
 
 | 只开环境光 | 只开漫反射 |
 |---|---|
-| ![只开环境光](screenshots/ambient-only.jpg) | ![只开漫反射](screenshots/diffuse-only.jpg) |
+| ![只开环境光](screenshots/ambient-only.png) | ![只开漫反射](screenshots/diffuse-only.png) |
 
 | 只开镜面反射 | 三分量全开 |
 |---|---|
-| ![只开镜面反射](screenshots/specular-only.jpg) | ![三分量全开](screenshots/all-on.jpg) |
+| ![只开镜面反射](screenshots/specular-only.png) | ![三分量全开](screenshots/all-on.png) |
 
 - **只开环境光**：画面整体变平，仅有 `Ka` 提供的底色，无明暗与高光
 - **只开漫反射**：出现明确的受光面/背光面与投影，但表面无高光点
@@ -217,7 +218,7 @@ lit = 1.0 - shadow / 9.0;
 
 | 关闭阴影 | 开启阴影（默认） |
 |---|---|
-| ![关闭阴影](screenshots/no-shadow.jpg) | ![开启阴影](screenshots/all-on.jpg) |
+| ![关闭阴影](screenshots/no-shadow.png) | ![开启阴影](screenshots/all-on.png) |
 
 关闭后物体下方不再有投影，只保留 Phong 明暗；开启后可见物体在地面的投影与 3×3 PCF 柔化边缘。
 
@@ -225,11 +226,11 @@ lit = 1.0 - shadow / 9.0;
 
 | 分屏对比（左 Phong / 右 Blinn-Phong） | 法线贴图开启 |
 |---|---|
-| ![分屏对比](screenshots/split-compare.jpg) | ![法线贴图开启](screenshots/normalmap-on.jpg) |
+| ![分屏对比](screenshots/split-compare.png) | ![法线贴图开启](screenshots/normalmap-on.png) |
 
 | 法线贴图关闭 | 点击拾取（选中后围墙） |
 |---|---|
-| ![法线贴图关闭](screenshots/normalmap-off.jpg) | ![点击拾取](screenshots/picking-click.jpg) |
+| ![法线贴图关闭](screenshots/normalmap-off.png) | ![点击拾取](screenshots/picking-click.png) |
 
 法线贴图开启时圆环表面有明显凹凸明暗，关闭后表面变得平整；拾取截图中鼠标点击后围墙，右侧面板同步切换为该物体的材质参数。
 
@@ -249,3 +250,13 @@ lit = 1.0 - shadow / 9.0;
 - `Common/MV.js`、`Common/initShaders.js`、`Common/webgl-utils.js` 取自教材 **Edward Angel, _Interactive Computer Graphics: A Top-Down Approach with WebGL_**（中译《交互式计算机图形学》）的官方配套代码示例（<https://www.interactivecomputergraphics.com>），用于矩阵运算、着色器编译与上下文创建。
 - Phong 光照模型、反射贴图、阴影贴图、颜色编码拾取的**算法思路**参考该教材第 6 章（光照与着色）、第 7.6 节（反射映射）、第 8.8 节（阴影）与第 3.9 节（拾取）。
 - 除上述公共库外，`js/` 目录下的网格生成、纹理生成、着色器、渲染管线、交互逻辑均为独立编写。
+
+---
+
+## 8. 部署说明
+
+本项目通过 **GitHub Pages** 部署，仓库地址 <https://github.com/ssdxxsn/ap3-webg1>，公网地址 <https://ssdxxsn.github.io/ap3-webg1/>。
+
+- 仓库根目录的 `.nojekyll` 文件用于绕过 GitHub Pages 默认的 Jekyll 处理，确保 `Common/`、`js/` 等静态资源按原样提供。
+- 页面内所有脚本与资源引用均为**相对路径**，因此可在 `https://ssdxxsn.github.io/ap3-webg1/` 子路径下正常加载。
+- 若公网页面显示异常，先 `Ctrl + F5` 强制刷新排除缓存；仍异常则检查浏览器 Console 的 404 或着色器报错。
